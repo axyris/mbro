@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="color-scheme" content="dark" />
+  <title>М БРО — барбершоп в Челябинске</title>
+  <meta name="description" content="М БРО — барбершоп на Тракторозаводском рынке в Челябинске. Стрижки, бороды, характер. Ежедневно с 10:00 до 22:00." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Cpath d='M13 47V17h8l11 18 11-18h8v30h-8V31L32 47 21 31v16z' fill='%23e11d2e'/%3E%3C/svg%3E" />
+
+  <!-- Шрифт с референса: жирный широкий гротеск Manrope ExtraBold -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       М БРО / PREMIUM BARBERSHOP
+       Основной шрифт — Manrope 800, как на референсе.
+       Палитра: #0a0a0a / #e11d2e / #f5f2ed.
+       ============================================================ */
+    :root {
+      color-scheme: dark;
+      --bg: #0a0a0a;
+      --bg-soft: #0d0d0d;
+      --panel: #101010;
+      --panel-hi: #151515;
+      --white: #f5f2ed;
+      --muted: #8f8b85;
+      --line: rgba(245, 242, 237, 0.14);
+      --line-soft: rgba(245, 242, 237, 0.08);
+      --red: #e11d2e;
+      --red-bright: #ff4c5b;
+      --green: #49bf73;
+      --font: "Manrope", "Segoe UI", sans-serif;
+      --container: 1240px;
+      --gutter: clamp(20px, 5vw, 64px);
+      --header-h: 76px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--header-h);
+      scrollbar-color: var(--red) var(--bg);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body.is-locked {
+      overflow: hidden;
+    }
+
+    ::selection {
+      background: var(--red);
+      color: #fff;
+    }
+
+    ::-webkit-scrollbar {
+      width: 9px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--red);
+      border: 2px solid var(--bg);
+      border-radius: 99px;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(100%, var(--container) + var(--gutter) * 2);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 500;
+      padding: 12px 18px;
+      background: var(--white);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 700;
+      transform: translateY(-160%);
+      transition: transform 0.2s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ---------- Кнопки ---------- */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 24px;
+      border: 1px solid rgba(245, 242, 237, 0.28);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+      transition:
+        color 0.35s var(--ease),
+        background-color 0.35s var(--ease),
+        border-color 0.35s var(--ease),
+        transform 0.35s var(--ease),
+        box-shadow 0.35s var(--ease);
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--white);
+      transform: translateY(102%);
+      transition: transform 0.45s var(--ease);
+    }
+
+    .btn:hover {
+      color: var(--bg);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn:hover::before {
+      transform: translateY(0);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex: none;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .btn:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    .btn--primary {
+      border-color: var(--red);
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 14px 42px rgba(225, 29, 46, 0.18);
+    }
+
+    .btn--primary:hover {
+      color: var(--bg);
+      box-shadow: 0 18px 50px rgba(225, 29, 46, 0.28);
+    }
+
+    .btn--small {
+      min-height: 42px;
+      padding-inline: 18px;
+      font-size: 12px;
+    }
+
+    .btn--wide {
+      width: 100%;
+    }
+
+    /* ---------- Шапка ---------- */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      height: var(--header-h);
+      border-bottom: 1px solid transparent;
+      transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .site-header.is-scrolled,
+    .site-header.is-menu-open {
+      background: rgba(10, 10, 10, 0.9);
+      border-bottom-color: var(--line-soft);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 100%;
+    }
+
+    .brand {
+      position: relative;
+      z-index: 102;
+      display: inline-flex;
+      align-items: baseline;
+      color: var(--white);
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .brand:hover {
+      color: var(--red);
+    }
+
+    .brand__dot,
+    .red-dot {
+      color: var(--red);
+    }
+
+    .main-nav {
+      display: none;
+      align-items: center;
+      gap: clamp(18px, 2.3vw, 32px);
+    }
+
+    .main-nav a {
+      position: relative;
+      padding-block: 8px;
+      color: rgba(245, 242, 237, 0.62);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1;
+      transition: color 0.25s ease;
+    }
+
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 1px;
+      height: 1px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .main-nav a:hover {
+      color: var(--white);
+    }
+
+    .main-nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header__cta {
+      display: none;
+    }
+
+    .menu-toggle {
+      position: relative;
+      z-index: 102;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: rgba(10, 10, 10, 0.2);
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      background: var(--white);
+      transition:
+        transform 0.35s var(--ease),
+        opacity 0.2s ease,
+        width 0.35s var(--ease);
+    }
+
+    .menu-toggle span:nth-child(2) {
+      width: 14px;
+      margin-left: 6px;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7.5px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+    /* ---------- Мобильное меню ---------- */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: flex;
+      visibility: hidden;
+      opacity: 0;
+      flex-direction: column;
+      padding: calc(var(--header-h) + 28px) var(--gutter) 28px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(225, 29, 46, 0.13), transparent 34%),
+        var(--bg);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      transition:
+        opacity 0.4s var(--ease),
+        visibility 0.4s;
+    }
+
+    .mobile-menu.is-open {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .mobile-menu nav {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-menu nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: clamp(2rem, 8vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+      transition: color 0.25s ease, padding-left 0.3s var(--ease);
+    }
+
+    .mobile-menu nav a:hover {
+      color: var(--red);
+      padding-left: 6px;
+    }
+
+    .mobile-menu__bottom {
+      display: grid;
+      gap: 22px;
+      margin-top: auto;
+      padding-top: 42px;
+    }
+
+    .mobile-menu__meta {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .mobile-menu__meta a {
+      color: var(--white);
+      transition: color 0.2s ease;
+    }
+
+    .mobile-menu__meta a:hover {
+      color: var(--red);
+    }
+
+    .mobile-menu__socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .mobile-menu__socials a {
+      transition: color 0.2s ease;
+    }
+
+    .mobile-menu__socials a:hover {
+      color: var(--red);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding-top: var(--header-h);
+      background: var(--bg);
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero__media {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      background:
+        radial-gradient(circle at 64% 38%, rgba(225, 29, 46, 0.24), transparent 44%),
+        radial-gradient(circle at 32% 72%, rgba(120, 20, 25, 0.12), transparent 46%),
+        #080808;
+      overflow: hidden;
+    }
+
+    /* ДЕМО-ФОТО: замените src/srcset на свой локальный файл. */
+    .hero__photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 36%;
+      filter: grayscale(1) contrast(1.08) brightness(0.68);
+    }
+
+    .hero__media::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(circle at 50% 50%, rgba(225, 29, 46, 0.1), transparent 62%);
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .hero__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        radial-gradient(ellipse at center, rgba(10, 10, 10, 0.22) 0%, rgba(10, 10, 10, 0.56) 48%, rgba(10, 10, 10, 0.94) 100%),
+        linear-gradient(180deg, rgba(10, 10, 10, 0.55) 0%, rgba(10, 10, 10, 0.06) 32%, rgba(10, 10, 10, 0.35) 68%, var(--bg) 100%);
+    }
+
+    .hero__grain {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .hero__inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      padding-block: clamp(44px, 8vh, 96px);
+    }
+
+    .hero__content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 1040px;
+      text-align: center;
+    }
+
+    .hero__title {
+      font-size: clamp(5.4rem, 19vw, 15rem);
+      font-weight: 800;
+      line-height: 0.78;
+      letter-spacing: -0.075em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-shadow: 0 16px 56px rgba(0, 0, 0, 0.35);
+      animation: rise-in 1s 0.05s var(--ease) both;
+    }
+
+    .hero__dot {
+      display: inline-block;
+      width: 0.1em;
+      height: 0.1em;
+      margin-left: 0.075em;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 28px rgba(225, 29, 46, 0.42);
+      vertical-align: baseline;
+    }
+
+    .hero__subtitle {
+      margin-top: clamp(24px, 3.4vh, 34px);
+      color: rgba(245, 242, 237, 0.7);
+      font-size: clamp(15px, 1.4vw, 17px);
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+      animation: rise-in 1s 0.16s var(--ease) both;
+    }
+
+    .hero__subtitle span {
+      padding-inline: 3px;
+      color: var(--red);
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 13px;
+      margin-top: clamp(20px, 2.8vh, 28px);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      animation: rise-in 1s 0.26s var(--ease) both;
+    }
+
+    .rating__value {
+      color: var(--white);
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .rating__stars {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      color: var(--red);
+    }
+
+    .rating__stars svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border: 1px solid rgba(73, 191, 115, 0.32);
+      border-radius: 99px;
+      color: #98d9ad;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .verified svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: clamp(30px, 4.5vh, 44px);
+      animation: rise-in 1s 0.36s var(--ease) both;
+    }
+
+    .hero__actions .btn {
+      min-height: 58px;
+      padding-inline: 26px;
+      font-size: 13px;
+    }
+
+    .hero__actions .btn--primary {
+      min-width: 226px;
+      padding-inline: 32px;
+    }
+
+    .hero__scroll {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      width: 22px;
+      height: 46px;
+      transform: translateX(-50%);
+      animation: fade-in 1s 0.8s var(--ease) both;
+    }
+
+    .hero__scroll::before {
+      content: "";
+      width: 1px;
+      height: 30px;
+      background: rgba(245, 242, 237, 0.25);
+      transition: background-color 0.25s ease;
+    }
+
+    .hero__scroll::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .hero__scroll:hover::before {
+      background: rgba(245, 242, 237, 0.7);
+    }
+
+    @keyframes rise-in {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* ---------- Секции ---------- */
+    .section {
+      position: relative;
+      padding-block: clamp(88px, 12vw, 158px);
+      border-top: 1px solid var(--line-soft);
+      scroll-margin-top: var(--header-h);
+    }
+
+    .section-title {
+      margin: 0 auto clamp(42px, 6vw, 72px);
+      color: var(--white);
+      font-size: clamp(3.25rem, 7.8vw, 6.6rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.06em;
+      text-align: center;
+    }
+
+    .section-title .red-dot {
+      color: var(--red);
+    }
+
+    /* ---------- Контакты ---------- */
+    .contacts {
+      background: var(--bg);
+    }
+
+    #info {
+      scroll-margin-top: calc(var(--header-h) + 24px);
+    }
+
+    .contact-grid {
+      display: grid;
+      max-width: 1080px;
+      margin-inline: auto;
+    }
+
+    .contact-copy {
+      text-align: center;
+    }
+
+    .contact-address {
+      max-width: 620px;
+      margin-inline: auto;
+      color: var(--white);
+      font-size: clamp(1.3rem, 2.6vw, 2rem);
+      font-style: normal;
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: -0.035em;
+    }
+
+    .contact-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 34px;
+    }
+
+    .contact-actions .btn {
+      min-width: 156px;
+    }
+
+    .contact-hours {
+      display: grid;
+      justify-items: center;
+      gap: 15px;
+      margin-top: 54px;
+      padding-top: 46px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #98d9ad;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .status__dot {
+      position: relative;
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .status__dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 1px solid var(--green);
+      border-radius: 50%;
+      animation: status-pulse 2.4s ease-out infinite;
+    }
+
+    @keyframes status-pulse {
+      0% {
+        transform: scale(0.7);
+        opacity: 0.7;
+      }
+      80%,
+      100% {
+        transform: scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    .hours {
+      color: var(--white);
+      font-size: clamp(3.15rem, 6vw, 5.4rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.075em;
+      white-space: nowrap;
+    }
+
+    .hours span {
+      color: var(--red);
+    }
+
+    .hours-caption {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .contact-phone {
+      margin-top: 10px;
+      color: var(--white);
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.045em;
+      transition: color 0.25s ease;
+    }
+
+    .contact-phone:hover {
+      color: var(--red);
+    }
+
+    /* ---------- Фото ---------- */
+    .photos {
+      background: var(--bg-soft);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 1120px;
+      margin-inline: auto;
+    }
+
+    .photo-placeholder {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      aspect-ratio: 4 / 5;
+      margin: 0;
+      border: 1px solid var(--line-soft);
+      background: #121212;
+      color: var(--muted);
+      overflow: hidden;
+      transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        color 0.35s ease;
+    }
+
+    .photo-placeholder svg {
+      width: 32px;
+      height: 32px;
+      opacity: 0.55;
+      transition: opacity 0.3s ease, transform 0.35s var(--ease);
+    }
+
+    .photo-placeholder figcaption {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .photo-placeholder:hover {
+      border-color: rgba(225, 29, 46, 0.5);
+      background: var(--panel-hi);
+      color: var(--white);
+    }
+
+    .photo-placeholder:hover svg {
+      opacity: 1;
+      transform: translateY(-3px);
+    }
+
+    /* ---------- Отзывы ---------- */
+    .reviews {
+      background: var(--bg);
+    }
+
+    .reviews__summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: -28px auto clamp(38px, 5vw, 58px);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .reviews__score {
+      color: var(--white);
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .reviews__grid {
+      display: grid;
+      gap: 10px;
+      max-width: 1120px;
+      margin-inline: auto;
+    }
+
+    .review-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 246px;
+      padding: 32px 24px;
+      border: 1px solid var(--line-soft);
+      background: var(--panel);
+      text-align: center;
+      transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .review-card:hover {
+      border-color: rgba(225, 29, 46, 0.35);
+      background: var(--panel-hi);
+    }
+
+    .review-card__stars {
+      margin-bottom: 26px;
+      color: var(--red);
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      line-height: 1;
+    }
+
+    .review-card__text {
+      color: var(--white);
+      font-size: clamp(1.35rem, 2vw, 1.68rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+    }
+
+    .review-card__person {
+      margin-top: auto;
+      padding-top: 34px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* ---------- Заглушки «Цены» и «Вопросы» ---------- */
+    .placeholder {
+      display: grid;
+      place-items: center;
+      max-width: 1080px;
+      min-height: 270px;
+      margin-inline: auto;
+      padding: 40px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(225, 29, 46, 0.06), transparent 58%),
+        var(--panel);
+      text-align: center;
+    }
+
+    .placeholder p {
+      font-size: clamp(2.7rem, 5vw, 4.4rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.07em;
+    }
+
+    .placeholder .red-dot {
+      color: var(--red);
+    }
+
+    /* ---------- Футер ---------- */
+    .site-footer {
+      padding-block: clamp(64px, 9vw, 108px) 24px;
+      border-top: 1px solid var(--line);
+      background: #070707;
+      text-align: center;
+    }
+
+    .footer__logo {
+      display: inline-block;
+      color: var(--white);
+      font-size: clamp(4.4rem, 10vw, 7.8rem);
+      font-weight: 800;
+      line-height: 0.8;
+      letter-spacing: -0.075em;
+      transition: color 0.3s ease;
+    }
+
+    .footer__logo .red-dot {
+      color: var(--red);
+    }
+
+    .footer__logo:hover {
+      color: var(--red);
+    }
+
+    .footer__caption {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .footer__meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px 64px;
+      margin-top: 46px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .footer__meta address {
+      font-style: normal;
+      color: rgba(245, 242, 237, 0.66);
+    }
+
+    .footer__phone {
+      color: var(--white);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      transition: color 0.25s ease;
+    }
+
+    .footer__phone:hover {
+      color: var(--red);
+    }
+
+    .footer__socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .footer__socials a {
+      color: rgba(245, 242, 237, 0.66);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.25s ease;
+    }
+
+    .footer__socials a:hover {
+      color: var(--red);
+    }
+
+    .footer__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 54px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line-soft);
+      color: rgba(245, 242, 237, 0.32);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .footer__up {
+      color: rgba(245, 242, 237, 0.55);
+      transition: color 0.25s ease;
+    }
+
+    .footer__up:hover {
+      color: var(--white);
+    }
+
+    .footer__up span {
+      color: var(--red);
+    }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      padding: 13px 18px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+      background: rgba(16, 16, 16, 0.96);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      color: var(--white);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, calc(100% + 34px));
+      transition:
+        opacity 0.35s var(--ease),
+        transform 0.45s var(--ease);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 3px rgba(225, 29, 46, 0.16);
+    }
+
+    /* ---------- Появление ---------- */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 0.75s var(--ease),
+        transform 0.75s var(--ease);
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- Адаптивность ---------- */
+    @media (min-width: 560px) {
+      .hero__actions {
+        gap: 12px;
+      }
+
+      .photo-grid {
+        gap: 12px;
+      }
+    }
+
+    @media (min-width: 720px) {
+      :root {
+        --header-h: 80px;
+      }
+
+      .brand {
+        font-size: 23px;
+      }
+
+      .photo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .reviews__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .review-card {
+        min-height: 276px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .contact-grid {
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+        align-items: start;
+      }
+
+      .contact-copy {
+        text-align: left;
+      }
+
+      .contact-address {
+        margin-inline: 0;
+      }
+
+      .contact-actions {
+        justify-content: flex-start;
+      }
+
+      .contact-hours {
+        justify-items: start;
+        margin-top: 0;
+        padding-top: 6px;
+        padding-left: clamp(40px, 5vw, 76px);
+        border-top: 0;
+        border-left: 1px solid var(--line);
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 1120px) {
+      :root {
+        --header-h: 84px;
+      }
+
+      .header__inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+      }
+
+      .main-nav {
+        display: flex;
+        justify-self: center;
+      }
+
+      .header__actions {
+        justify-self: end;
+      }
+
+      .header__cta {
+        display: inline-flex;
+      }
+
+      .menu-toggle,
+      .mobile-menu {
+        display: none;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .hero__title {
+        font-size: clamp(10rem, 17vw, 15rem);
+      }
+    }
+
+    @media (max-width: 559px) {
+      .hero {
+        padding-top: var(--header-h);
+      }
+
+      .hero__title {
+        font-size: clamp(5.2rem, 19vw, 5.9rem);
+      }
+
+      .hero__subtitle {
+        margin-top: 18px;
+      }
+
+      .rating {
+        gap: 8px 10px;
+        max-width: 320px;
+      }
+
+      .hero__actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+        max-width: 380px;
+      }
+
+      .hero__actions .btn--primary {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .hero__actions .btn {
+        min-height: 52px;
+        padding-inline: 12px;
+        font-size: 13px;
+      }
+
+      .hero__scroll {
+        bottom: 16px;
+      }
+
+      .contact-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+        max-width: 390px;
+        margin-inline: auto;
+      }
+
+      .contact-actions .btn--primary {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+
+      .contact-actions .btn {
+        min-width: 0;
+        padding-inline: 12px;
+        font-size: 13px;
+      }
+
+      .footer__meta {
+        flex-direction: column;
+        align-items: center;
+        gap: 26px;
+      }
+
+      .footer__bottom {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .footer__caption {
+        margin-top: 16px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .hero__title {
+        font-size: 5rem;
+      }
+
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-placeholder {
+        aspect-ratio: 16 / 10;
+      }
+    }
+
+    @media (max-height: 650px) {
+      .hero__inner {
+        padding-block: 30px;
+      }
+
+      .hero__subtitle {
+        margin-top: 16px;
+      }
+
+      .rating {
+        margin-top: 14px;
+      }
+
+      .hero__actions {
+        margin-top: 22px;
+      }
+
+      .hero__scroll {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      [data-reveal] {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+  <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <a class="brand" href="#home" aria-label="М БРО — на главную">М БРО<span class="brand__dot">.</span></a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#contacts">Контакты</a>
+        <a href="#info">Инфо</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#prices">Цены</a>
+        <a href="#photos">Фото</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--primary btn--small header__cta" href="#">Записаться онлайн</a>
+        <button class="menu-toggle" type="button" aria-controls="mobileMenu" aria-expanded="false" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Мобильная навигация">
+      <a href="#contacts">Контакты</a>
+      <a href="#info">Инфо</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#prices">Цены</a>
+      <a href="#photos">Фото</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <div class="mobile-menu__bottom">
+      <a class="btn btn--primary btn--wide" href="#">Записаться онлайн</a>
+      <p class="mobile-menu__meta">
+        Тракторозаводский рынок<br />
+        ул. Первой Пятилетки, 13/1<br />
+        <a href="tel:+79995887298">+7 999 588-72-98</a>
+      </p>
+      <div class="mobile-menu__socials">
+        <a href="#">WhatsApp</a>
+        <a href="#">Telegram</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============================================================
+         HERO
+         ЗАМЕНА ФОТО: у .hero__photo поменяйте src/srcset
+         на свой локальный файл. Если фото не загрузится,
+         останется тёмный красно-чёрный градиент.
+         ============================================================ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true">
+        <img
+          class="hero__photo"
+          src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&amp;fit=crop&amp;w=2200&amp;q=82"
+          srcset="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&amp;fit=crop&amp;w=900&amp;q=78 900w, https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&amp;fit=crop&amp;w=1600&amp;q=80 1600w, https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&amp;fit=crop&amp;w=2200&amp;q=82 2200w"
+          sizes="100vw"
+          alt=""
+          decoding="async"
+          fetchpriority="high"
+          onerror="this.remove()"
+        />
+      </div>
+      <div class="hero__grain" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <h1 class="hero__title" id="hero-title">М БРО<span class="hero__dot" aria-hidden="true"></span></h1>
+
+          <p class="hero__subtitle">Барбершоп <span>·</span> Челябинск</p>
+
+          <div class="rating" role="img" aria-label="Рейтинг 4.9 из 5, 106 отзывов, подтверждён">
+            <span class="rating__value">4.9</span>
+            <span class="rating__stars" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7L4.8 17.6l1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7L4.8 17.6l1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7L4.8 17.6l1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7L4.8 17.6l1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7L4.8 17.6l1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg>
+            </span>
+            <span>106 отзывов</span>
+            <span class="verified">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3.1 3.1L13 4.7" stroke="currentColor" stroke-width="2"/></svg>
+              Подтверждён
+            </span>
+          </div>
+
+          <div class="hero__actions">
+            <!-- ДАННЫЕ: подставьте ссылку на форму записи -->
+            <a class="btn btn--primary" href="#">
+              Записаться онлайн
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 14L14 2M5 2h9v9" stroke="currentColor" stroke-width="1.5"/></svg>
+            </a>
+            <!-- ДАННЫЕ: подставьте рабочие ссылки WhatsApp и Telegram -->
+            <a class="btn" href="#" aria-label="Написать в WhatsApp">WhatsApp</a>
+            <a class="btn" href="#" aria-label="Написать в Telegram">Telegram</a>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero__scroll" href="#contacts" aria-label="Перейти к контактам"></a>
+    </section>
+
+    <!-- ============================================================
+         КОНТАКТЫ / ИНФО
+         ДАННЫЕ: адрес, телефон и часы меняйте здесь и в футере.
+         ============================================================ -->
+    <section class="section contacts" id="contacts" aria-labelledby="contacts-title">
+      <div class="container">
+        <h2 class="section-title" id="contacts-title">Контакты<span class="red-dot">.</span></h2>
+
+        <div class="contact-grid">
+          <div class="contact-copy">
+            <address class="contact-address">
+              Тракторозаводский рынок,<br />
+              улица Первой Пятилетки, 13/1,<br />
+              Тракторозаводский район,<br />
+              Челябинск, 454085
+            </address>
+
+            <div class="contact-actions">
+              <!-- ДАННЫЕ: ссылки-заглушки -->
+              <a class="btn btn--primary" href="#">Записаться онлайн</a>
+              <a class="btn" href="#" aria-label="Написать в WhatsApp">WhatsApp</a>
+              <a class="btn" href="#" aria-label="Написать в Telegram">Telegram</a>
+            </div>
+          </div>
+
+          <div class="contact-hours" id="info">
+            <span class="status"><span class="status__dot" aria-hidden="true"></span>Открыто</span>
+            <p class="hours">10:00<span>—</span>22:00</p>
+            <p class="hours-caption">Ежедневно, без выходных</p>
+            <a class="contact-phone" href="tel:+79995887298">+7 999 588-72-98</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ФОТО
+         Замените .photo-placeholder на <figure><img ...></figure>,
+         когда появятся реальные кадры.
+         ============================================================ -->
+    <section class="section photos" id="photos" aria-labelledby="photos-title">
+      <div class="container">
+        <h2 class="section-title" id="photos-title">Фото<span class="red-dot">.</span></h2>
+
+        <div class="photo-grid">
+          <figure class="photo-placeholder" data-reveal>
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="7" width="26" height="19" rx="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="16" cy="16.5" r="5" stroke="currentColor" stroke-width="1.2"/><path d="M11 7l2-3h6l2 3" stroke="currentColor" stroke-width="1.2"/></svg>
+            <figcaption>Фото скоро</figcaption>
+          </figure>
+          <figure class="photo-placeholder" data-reveal>
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="7" width="26" height="19" rx="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="16" cy="16.5" r="5" stroke="currentColor" stroke-width="1.2"/><path d="M11 7l2-3h6l2 3" stroke="currentColor" stroke-width="1.2"/></svg>
+            <figcaption>Фото скоро</figcaption>
+          </figure>
+          <figure class="photo-placeholder" data-reveal>
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="7" width="26" height="19" rx="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="16" cy="16.5" r="5" stroke="currentColor" stroke-width="1.2"/><path d="M11 7l2-3h6l2 3" stroke="currentColor" stroke-width="1.2"/></svg>
+            <figcaption>Фото скоро</figcaption>
+          </figure>
+          <figure class="photo-placeholder" data-reveal>
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="7" width="26" height="19" rx="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="16" cy="16.5" r="5" stroke="currentColor" stroke-width="1.2"/><path d="M11 7l2-3h6l2 3" stroke="currentColor" stroke-width="1.2"/></svg>
+            <figcaption>Фото скоро</figcaption>
+          </figure>
+          <figure class="photo-placeholder" data-reveal>
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="7" width="26" height="19" rx="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="16" cy="16.5" r="5" stroke="currentColor" stroke-width="1.2"/><path d="M11 7l2-3h6l2 3" stroke="currentColor" stroke-width="1.2"/></svg>
+            <figcaption>Фото скоро</figcaption>
+          </figure>
+          <figure class="photo-placeholder" data-reveal>
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="7" width="26" height="19" rx="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="16" cy="16.5" r="5" stroke="currentColor" stroke-width="1.2"/><path d="M11 7l2-3h6l2 3" stroke="currentColor" stroke-width="1.2"/></svg>
+            <figcaption>Фото скоро</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ОТЗЫВЫ
+         Заглушки. Когда появятся реальные отзывы, замените текст,
+         имя и звёзды в .review-card.
+         ============================================================ -->
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <h2 class="section-title" id="reviews-title">Отзывы<span class="red-dot">.</span></h2>
+
+        <div class="reviews__summary">
+          <span class="reviews__score">4.9</span>
+          <span class="rating__stars" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7L4.8 17.6l1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7L4.8 17.6l1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7L4.8 17.6l1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7L4.8 17.6l1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7L4.8 17.6l1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg>
+          </span>
+          <span>106 отзывов</span>
+        </div>
+
+        <div class="reviews__grid">
+          <article class="review-card" data-reveal>
+            <div class="review-card__stars" aria-hidden="true">★★★★★</div>
+            <p class="review-card__text">Отзыв скоро</p>
+            <div class="review-card__person">Имя клиента</div>
+          </article>
+          <article class="review-card" data-reveal>
+            <div class="review-card__stars" aria-hidden="true">★★★★★</div>
+            <p class="review-card__text">Отзыв скоро</p>
+            <div class="review-card__person">Имя клиента</div>
+          </article>
+          <article class="review-card" data-reveal>
+            <div class="review-card__stars" aria-hidden="true">★★★★★</div>
+            <p class="review-card__text">Отзыв скоро</p>
+            <div class="review-card__person">Имя клиента</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ЦЕНЫ
+         Секция-заглушка. Позже замените .placeholder на прайс.
+         ============================================================ -->
+    <section class="section prices" id="prices" aria-labelledby="prices-title">
+      <div class="container">
+        <h2 class="section-title" id="prices-title">Цены<span class="red-dot">.</span></h2>
+        <div class="placeholder" data-reveal>
+          <p>Скоро<span class="red-dot">.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ВОПРОСЫ
+         Секция-заглушка. Позже замените .placeholder на FAQ.
+         ============================================================ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 class="section-title" id="faq-title">Вопросы<span class="red-dot">.</span></h2>
+        <div class="placeholder" data-reveal>
+          <p>Ответы скоро<span class="red-dot">.</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       ФУТЕР
+       ДАННЫЕ: адрес и телефон дублируются здесь.
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <a class="footer__logo" href="#home">М БРО<span class="red-dot">.</span></a>
+      <p class="footer__caption">Барбершоп · Челябинск</p>
+
+      <div class="footer__meta">
+        <address>
+          Тракторозаводский рынок,<br />
+          ул. Первой Пятилетки, 13/1,<br />
+          Челябинск, 454085
+        </address>
+        <a class="footer__phone" href="tel:+79995887298">+7 999 588-72-98</a>
+        <div class="footer__socials">
+          <a href="#">WhatsApp</a>
+          <a href="#">Telegram</a>
+          <a href="#">Instagram</a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> М БРО</span>
+        <a class="footer__up" href="#home">Наверх <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (() => {
+      const header = document.getElementById('siteHeader');
+      const menu = document.getElementById('mobileMenu');
+      const toggle = document.querySelector('.menu-toggle');
+      const body = document.body;
+      const toast = document.getElementById('toast');
+      let toastTimer;
+
+      /* ---------- Шапка при скролле ---------- */
+      const onScroll = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 24);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      /* ---------- Мобильное меню ---------- */
+      const closeMenu = () => {
+        menu.classList.remove('is-open');
+        header.classList.remove('is-menu-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Открыть меню');
+        menu.setAttribute('aria-hidden', 'true');
+        body.classList.remove('is-locked');
+      };
+
+      const openMenu = () => {
+        menu.classList.add('is-open');
+        header.classList.add('is-menu-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Закрыть меню');
+        menu.setAttribute('aria-hidden', 'false');
+        body.classList.add('is-locked');
+      };
+
+      toggle.addEventListener('click', () => {
+        toggle.getAttribute('aria-expanded') === 'true' ? closeMenu() : openMenu();
+      });
+
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+          closeMenu();
+          toggle.focus();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1120 && menu.classList.contains('is-open')) {
+          closeMenu();
+        }
+      });
+
+      /* ---------- Заглушки ссылок ---------- */
+      const showToast = () => {
+        window.clearTimeout(toastTimer);
+        toast.textContent = 'Ссылка скоро появится';
+        toast.classList.add('is-visible');
+        toastTimer = window.setTimeout(() => {
+          toast.classList.remove('is-visible');
+        }, 2600);
+      };
+
+      document.querySelectorAll('a[href="#"]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          showToast();
+        });
+      });
+
+      /* ---------- Мягкое появление ---------- */
+      const revealItems = document.querySelectorAll('[data-reveal]');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -24px' }
+        );
+        revealItems.forEach((item) => observer.observe(item));
+      }
+
+      /* ---------- Год ---------- */
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
